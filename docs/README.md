@@ -1,2 +1,4 @@
-#Documentation
-This folder contains supporting documentation for my IT Data Analyst portfolio, including data dictionaries and methodology notes.
+# Documentation
+Supporting documentation for this portfolio.
+
+- [Data dictionary](data-dictionary.md): every table and column in Projects 1–3

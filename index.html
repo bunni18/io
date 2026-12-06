@@ -1,71 +1,131 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>IT Data Analyst Portfolio | B. Bailey</title>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IT Data Analyst Portfolio | B. Bailey</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 40px;
-      line-height: 1.6;
-    }
-    h1, h2 {
-      color: #1f3a5f;
-    }
-    ul {
-      list-style-type: none;
-      padding-left: 0;
-    }
-    li {
-      margin-bottom: 20px;
-    }
-    a {
-      text-decoration: none;
-      color: #0056b3;
-      font-weight: bold;
-    }
-    a:hover {
-      text-decoration: underline;
-    }
-    .project-desc {
-      font-weight: normal;
-      color: #333;
-    }
+    :root { --navy:#1f3a5f; --ink:#222; --muted:#555; --line:#d9dee5; --bg:#f6f8fa; --link:#0056b3; }
+    * { box-sizing:border-box; }
+    body { font-family: Arial, Helvetica, sans-serif; margin:0; color:var(--ink); line-height:1.6; }
+    header { background:var(--navy); color:#fff; padding:48px 24px 40px; }
+    header h1 { margin:0 0 6px; font-size:2rem; }
+    header p { margin:0; max-width:760px; color:#dbe4ef; }
+    header .links { margin-top:16px; }
+    header .links a { color:#fff; margin-right:18px; font-weight:bold; text-decoration:none; border-bottom:1px solid #8fa7c4; }
+    main { max-width:960px; margin:0 auto; padding:24px; }
+    h2 { color:var(--navy); border-bottom:2px solid var(--navy); padding-bottom:4px; margin-top:40px; }
+    h3 { color:var(--navy); margin-bottom:4px; }
+    a { color:var(--link); }
+    .skills { display:flex; flex-wrap:wrap; gap:8px; padding:0; list-style:none; }
+    .skills li { background:var(--bg); border:1px solid var(--line); border-radius:4px; padding:4px 10px; font-size:.9rem; }
+    .project { border:1px solid var(--line); border-radius:6px; padding:20px 24px; margin:24px 0; }
+    .tag { display:inline-block; font-size:.8rem; color:var(--muted); margin-right:10px; }
+    .q { color:var(--muted); margin:8px 0; }
+    table { border-collapse:collapse; width:100%; margin:12px 0; font-size:.9rem; }
+    th, td { border:1px solid var(--line); padding:6px 10px; text-align:left; }
+    th { background:var(--bg); }
+    td.n { text-align:right; }
+    pre { background:var(--bg); border:1px solid var(--line); padding:12px; overflow-x:auto; font-size:.85rem; }
+    .shots { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; }
+    .shots figure { margin:0; }
+    .shots img { width:100%; border:1px solid var(--line); }
+    .shots figcaption { font-size:.8rem; color:var(--muted); }
+    footer { text-align:center; color:var(--muted); font-size:.85rem; padding:32px; }
   </style>
 </head>
 <body>
+<header>
   <h1>IT Data Analyst Portfolio</h1>
-  <p>Focused on SQL-based analysis, data accuracy, and government-ready reporting.
-    Experience includes normalized databases, audit-friendly queries, and
-    analytical outputs designed to support public-sector decision-making.</p>
+  <p>Brenda Bailey · B.S. Cyber Forensics, University of Baltimore. SQL-based analysis focused on data accuracy,
+     audit-ready records, and reporting that supports public-sector decisions.</p>
+  <div class="links">
+    <a href="https://github.com/bunni18/io">GitHub repo</a>
+    <a href="docs/data-dictionary.md">Data dictionary</a>
+  </div>
+</header>
+
+<main>
+  <h2>Skills</h2>
+  <ul class="skills">
+    <li>MySQL / MariaDB</li><li>Table design &amp; normalization</li><li>JOINs &amp; aggregation</li>
+    <li>CTEs</li><li>Triggers</li><li>Audit trails</li><li>Least-privilege roles</li>
+    <li>KPI reporting</li><li>Data validation</li><li>PII protection</li>
+  </ul>
 
   <h2>Projects</h2>
-  <ul>
-    <li>
-      <a href="projects/project-1-public-services/">
-        Public Services Data Analysis
-      </a>
-      <div class="project-desc">
-        MySQL-based analysis of public benefit programs. Includes table design,
-        data insertion, and aggregate queries used to evaluate enrollment,
-        funding distribution, and program performance.
-      </div>
-<h2>Screenshots</h2>
 
-<h3>Table Creation</h3>
-<img src="screenshots/Create_Table.png">
+  <!-- Project 1 -->
+  <section class="project" id="p1">
+    <h3>1. Public Services Data Analysis</h3>
+    <span class="tag">JOINs</span><span class="tag">COUNT · AVG · SUM</span><span class="tag">Grouped reporting</span>
+    <p class="q">How many people are enrolled in each benefit program, and how are benefits distributed?</p>
+    <table>
+      <tr><th>Program</th><th>Enrolled</th><th>Avg benefit</th><th>Total benefits</th></tr>
+      <tr><td>Food Assistance</td><td class="n">1</td><td class="n">$450</td><td class="n">$450.00</td></tr>
+      <tr><td>Housing Assistance</td><td class="n">1</td><td class="n">$1,200</td><td class="n">$1,200.00</td></tr>
+      <tr><td>Workforce Training</td><td class="n">2</td><td class="n">$850</td><td class="n">$1,700.00</td></tr>
+    </table>
+    <div class="shots">
+      <figure><img src="projects/project-1-public-services/screenshots/Create_Table.png" alt="CREATE TABLE statements in MySQL"><figcaption>Table creation</figcaption></figure>
+      <figure><img src="projects/project-1-public-services/screenshots/Create_Table_2.png" alt="Second CREATE TABLE screenshot"><figcaption>Table creation (cont.)</figcaption></figure>
+      <figure><img src="projects/project-1-public-services/screenshots/Insert_INTO.png" alt="INSERT INTO statements"><figcaption>Data insertion</figcaption></figure>
+      <figure><img src="projects/project-1-public-services/screenshots/Core_Analytic_Query.png" alt="Summary query and results"><figcaption>Core analytic query</figcaption></figure>
+    </div>
+    <p><a href="projects/project-1-public-services/">Project details</a> · <a href="SQL/project1-summary-query.sql">View SQL</a></p>
+  </section>
 
-<img src="screenshots/Create_Table_2.png">
+  <!-- Project 2 -->
+  <section class="project" id="p2">
+    <h3>2. Workforce Outcomes Reporting</h3>
+    <span class="tag">CTEs</span><span class="tag">Conditional aggregation</span><span class="tag">NULLIF</span><span class="tag">Constraints</span>
+    <p class="q">Which training programs lead to completion, a job within 90 days, and higher wages, and what does each placement cost?</p>
+    <table>
+      <tr><th>Program</th><th>Completion</th><th>Employed at 90 days</th><th>Avg wage gain</th><th>Cost per placement</th></tr>
+      <tr><td>Cybersecurity Analyst</td><td class="n">66.7%</td><td class="n">100.0%</td><td class="n">+$11.25/hr</td><td class="n">$10,800</td></tr>
+      <tr><td>IT Support Fundamentals</td><td class="n">75.0%</td><td class="n">66.7%</td><td class="n">+$5.63/hr</td><td class="n">$6,400</td></tr>
+      <tr><td>Medical Billing</td><td class="n">75.0%</td><td class="n">66.7%</td><td class="n">+$4.38/hr</td><td class="n">$5,600</td></tr>
+    </table>
+    <p><strong>Takeaway:</strong> Cybersecurity Analyst loses more people before completion but places every completer at the highest wage gain. Medical Billing is the lowest-cost path to a job.</p>
+<pre>WITH seats AS (SELECT program_id, COUNT(*) AS seats_paid FROM participation GROUP BY program_id),
+placements AS (SELECT p.program_id, SUM(eo.employed_90_days) AS placed
+               FROM employment_outcomes eo JOIN participation p USING (participation_id)
+               GROUP BY p.program_id)
+SELECT tp.program_name,
+       ROUND(tp.cost_per_seat * s.seats_paid / NULLIF(pl.placed, 0), 2) AS cost_per_placement
+FROM training_programs tp
+JOIN seats s USING (program_id)
+LEFT JOIN placements pl USING (program_id);</pre>
+    <p><a href="projects/project-2-workforce-outcomes/">Project details</a> · <a href="SQL/workforce-outcomes.sql">View SQL</a> · <a href="projects/project-2-workforce-outcomes/results.txt">Raw output</a></p>
+  </section>
 
-<h3>Data Insertion</h3>
-<img src="screenshots/Insert_INTO.png">
+  <!-- Project 3 -->
+  <section class="project" id="p3">
+    <h3>3. Compliance Audit System</h3>
+    <span class="tag">Triggers</span><span class="tag">Append-only log</span><span class="tag">Foreign keys</span><span class="tag">Roles</span>
+    <p class="q">Can every change to a benefit record be traced to a user, a time, and its old and new values?</p>
+    <ul>
+      <li>Triggers log every INSERT, UPDATE, and DELETE on <code>enrollments</code> automatically.</li>
+      <li>The log is append-only: attempts to edit or delete it are rejected.</li>
+      <li>A review query flags benefit increases over 20% for supervisor sign-off.</li>
+      <li>An <code>analyst_readonly</code> role gives read access without the ability to change records.</li>
+    </ul>
+    <table>
+      <tr><th>Audit ID</th><th>Action</th><th>Record</th><th>Old</th><th>New</th><th>Flag</th></tr>
+      <tr><td class="n">4</td><td>DELETE</td><td class="n">5</td><td class="n">$300.00</td><td>—</td><td></td></tr>
+      <tr><td class="n">3</td><td>UPDATE</td><td class="n">2</td><td class="n">$450.00</td><td class="n">$475.00</td><td></td></tr>
+      <tr><td class="n">2</td><td>UPDATE</td><td class="n">1</td><td class="n">$1,200.00</td><td class="n">$1,500.00</td><td>+25% review</td></tr>
+      <tr><td class="n">1</td><td>INSERT</td><td class="n">5</td><td>—</td><td class="n">$300.00</td><td></td></tr>
+    </table>
+<pre>DELETE FROM audit_log WHERE audit_id = 1;
+ERROR 1644 (45000): audit_log is append-only</pre>
+    <p><a href="projects/project-3-audit-system/">Project details</a> · <a href="SQL/audit-trail.sql">View SQL</a> · <a href="projects/project-3-audit-system/results.txt">Raw output</a></p>
+  </section>
 
-<h3>Core Analytic Query</h3>
-<img src="screenshots/Core_Analytic_Query.png">
+  <h2>Other Work</h2>
+  <p><a href="https://github.com/bunni18/cyfi445_final">AI Agent Trace Validation Tool</a>: Python tool that rebuilds AI-agent logs into timelines and validates them against an independent reference (35/35 calls matched, 25/25 mutations detected).</p>
+</main>
 
-    </li>
-    <li>Workforce Outcomes Reporting</li>
-    <li>Compliance Audit System</li>
-  </ul>
+<footer>All project data is synthetic. Scripts tested on MariaDB 10.11 (MySQL 8 compatible).</footer>
 </body>
 </html>
